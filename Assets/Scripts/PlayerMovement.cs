@@ -11,6 +11,9 @@ public class PlayerMovement : MonoBehaviour
     Rigidbody2D rb;
 
 
+    public GameManagerScript gameManager; 
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -30,6 +33,13 @@ public class PlayerMovement : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, JumpPower);
             isJumping = true;
         }
+
+        if(Input.GetButtonDown("Pause"))
+        {
+            gameManager.Pause();
+            Time.timeScale = 0f;
+        }
+
     }
 
     private void FixedUpdate()

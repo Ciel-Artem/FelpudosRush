@@ -3,8 +3,12 @@ using UnityEngine;
 
 public class HeartChanger : MonoBehaviour
 {
+    public GameManagerScript gameManager; 
+
     public GameObject brokenHearts;
     public GameObject normalHearts;
+
+    public float victoryDelay = 3f;
 
     private bool changed = false;
 
@@ -22,6 +26,16 @@ public class HeartChanger : MonoBehaviour
             normalHearts.SetActive(true);
 
             changed = true;
+
+            Invoke(nameof(CallVictory), victoryDelay);
+
         }
     }
+
+    private void CallVictory()
+    {
+        gameManager.GameWin();
+        Time.timeScale = 0f;
+    }
+
 }
